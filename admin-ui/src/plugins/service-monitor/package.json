@@ -1,0 +1,28 @@
+{
+  "name": "@local/service-monitor",
+  "version": "1.0.0",
+  "description": "Service Monitor plugin — health, config, and refresh for microservices",
+  "strapi": {
+    "name": "service-monitor",
+    "displayName": "Service Monitor",
+    "description": "Monitor health, edit Consul KV config, and trigger refresh for microservices.",
+    "kind": "plugin"
+  },
+  "main": "./server/src/index.ts",
+  "exports": {
+    "./strapi-server": {
+      "types": "./server/src/index.ts",
+      "source": "./server/src/index.ts",
+      "import": "./server/src/index.ts",
+      "require": "./server/src/index.ts",
+      "default": "./server/src/index.ts"
+    },
+    "./strapi-admin": {
+      "types": "./admin/src/index.tsx",
+      "source": "./admin/src/index.tsx",
+      "import": "./admin/src/index.tsx",
+      "require": "./admin/src/index.tsx",
+      "default": "./admin/src/index.tsx"
+    }
+  }
+}
