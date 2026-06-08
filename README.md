@@ -1,4 +1,4 @@
-# DIP-2 Revamp — Microservice Configuration Management
+# API-Admin-Micro — Microservice Configuration Management
 
 ## What This Is
 
@@ -89,3 +89,7 @@ config/
     ├── app.max-order-items         = "50"
     └── app.discount-rate           = "0.10"
 ```
+
+## Validation Guide
+
+See [docs/config-refresh-demo.md](docs/config-refresh-demo.md) for the complete end-to-end validation walkthrough.
