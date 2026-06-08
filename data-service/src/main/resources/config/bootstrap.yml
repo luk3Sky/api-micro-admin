@@ -5,7 +5,7 @@
 
 spring:
   application:
-    name: dataService
+    name: data-service
   profiles:
     # The commented value for `active` can be replaced with valid Spring profiles to load.
     # Otherwise, it will be filled in by gradle when building the JAR file
@@ -14,9 +14,16 @@ spring:
   cloud:
     consul:
       config:
+        enabled: true
         fail-fast: false # if not in "prod" profile, do not force to use Spring Cloud Config
-        format: yaml
-        profile-separator: '-'
+        prefix: config
+        default-context: application
+        format: KEY_VALUE
+        profile-separator: ','
+        watch:
+          enabled: true
+          delay: 1000
+          wait-time: 55
       discovery:
         tags:
           - profile=${spring.profiles.active}
@@ -30,6 +37,6 @@ spring:
       port: 8500
   docker:
     compose:
-      enabled: true
+      enabled: false
       lifecycle-management: start-only
       file: src/main/docker/postgresql.yml

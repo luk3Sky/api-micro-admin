@@ -35,25 +35,16 @@ feign:
 management:
   endpoints:
     web:
-      base-path: /management
+      base-path: /actuator
       exposure:
         include:
-          - configprops
-          - env
           - health
           - info
-          - jhimetrics
-          - jhiopenapigroups
-          - logfile
-          - loggers
-          - prometheus
-          - threaddump
-          - caches
-          - liquibase
+          - env
+          - refresh
   endpoint:
     health:
-      show-details: when_authorized
-      roles: 'ROLE_ADMIN'
+      show-details: always
       probes:
         enabled: true
       group:
@@ -61,6 +52,8 @@ management:
           include: livenessState
         readiness:
           include: readinessState,db
+    refresh:
+      enabled: true
     jhimetrics:
       access: read-only
   info:
@@ -100,19 +93,26 @@ management:
 
 spring:
   application:
-    name: dataService
+    name: data-service
   cloud:
     consul:
       discovery:
-        healthCheckPath: /management/health
+        healthCheckPath: /actuator/health
         instanceId: dataservice:${spring.application.instance-id:${random.value}}
-        service-name: dataservice
+        service-name: data-service
       config:
+        enabled: true
+        prefix: config
+        default-context: application
+        format: KEY_VALUE
+        profile-separator: ','
         watch:
-          enabled: false
+          enabled: true
+          delay: 1000
+          wait-time: 55
   docker:
     compose:
-      enabled: true
+      enabled: false
       lifecycle-management: start-only
       file: src/main/docker/postgresql.yml
   profiles:
