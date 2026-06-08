@@ -1,0 +1,33 @@
+{
+  "generator-jhipster": {
+    "applicationType": "microservice",
+    "authenticationType": "jwt",
+    "baseName": "dataService",
+    "buildTool": "gradle",
+    "creationTimestamp": 1780942835335,
+    "databaseType": "sql",
+    "defaultCommand": "app",
+    "devDatabaseType": "h2Memory",
+    "enableSwaggerCodegen": false,
+    "enableTranslation": false,
+    "entities": [],
+    "javaVersion": "21",
+    "jhipsterVersion": "9.1.0",
+    "jwtSecretKey": "OTgwMTc4MGYwYjA2NGFiMDA0MGJlOTAzYjMyYjQzZGRlOWFhNzhhMmQ2NmRhNDJhZGJkNGJiYTZjNTM3OWIyODdiMGM5ZWE0YTdkZWZiY2RjZmQ5ZWE0MjZiYzgxYzI1NjA3YmJhYTQ4ODVhMGZkZWI0MWQwM2VlZGY1YzBhY2Y=",
+    "languages": ["en"],
+    "messageBroker": "no",
+    "monitoring": "no",
+    "nativeLanguage": "en",
+    "packageFolder": "com/example/dataservice/",
+    "packageName": "com.example.dataservice",
+    "prodDatabaseType": "postgresql",
+    "reactive": false,
+    "searchEngine": "no",
+    "serverPort": 8081,
+    "serviceDiscoveryType": "consul",
+    "skipClient": true,
+    "skipUserManagement": true,
+    "testFrameworks": [],
+    "websocket": "no"
+  }
+}
